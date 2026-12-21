@@ -1,6 +1,6 @@
 # Mini Parque do Ingá
 
-Diorama 3D interativo em WebGL do Parque do Ingá, em Maringá (PR). A área de 940 m × 1.260 m da ortofoto oficial de 2021 da Prefeitura de Maringá, com 13 cm de resolução, é aplicada sobre o relevo real do parque, um MDT fundido em grade 160 × 160 feito com 492 pontos cotados da Prefeitura e o Copernicus WorldDEM-30, com 48,03 m de desnível.
+Diorama 3D interativo em WebGL do Parque do Ingá, em Maringá (PR), versão 5. A ortofoto oficial de 2021 da Prefeitura de Maringá, com 13 cm de resolução, é aplicada sobre o relevo real do parque: um MDT suave em grade 180 × 240 (arquivo `assets/terrain_mdt.bin`), numa área de 940 m × 1.260 m. O entorno do parque aparece direto na ortofoto.
 
 **Curadoria de Marco Antonio Bosio**
 
@@ -11,15 +11,13 @@ Diorama 3D interativo em WebGL do Parque do Ingá, em Maringá (PR). A área de 
 
 ## O que tem
 
-- Lago do Ingá (38.739 m²) em água 3D
-- CAT (Centro de Apoio ao Turista)
-- 4 píeres e passarelas de madeira: Deck dos Pedalinhos, 2 passarelas e o píer sul
-- 10 pedalinhos
-- Quiosque circular à beira do lago
-- Torre de captação sul
-- 2.748 árvores 3D
+- Portal arquitetônico de entrada, com os dois arcos de madeira laminada, a placa "Parque do Ingá", a guarita e o portão sob o arco
+- Jardim Japonês: lago das carpas com pedras, ponte arqueada de madeira, pavilhão retangular, pavilhão hexagonal e lanterna de pedra
+- Lago do Ingá em água 3D, com 2 chafarizes
+- Deck dos Pedalinhos com 10 pedalinhos, quiosque circular, lanchonete, píer sul e torre de captação
+- Gruta Nossa Senhora Aparecida, Locomotiva Maria Fumaça nº 608, CAT (Central de Visitantes) e Museu
 - Botões **Dia / Entardecer** e **3D / Ortofoto** (a ortofoto sozinha sobre o relevo)
-- 5 vistas rápidas: Geral, Lago e pedalinhos, CAT e Av. São Paulo, Mata e nascente, Vista de cima
+- 5 vistas rápidas: Geral, Portal, Jardim Japonês, Lago e Pedalinhos, Gruta e Locomotiva
 - Bússola que volta ao Norte
 - Zoom, mover e girar com mouse ou toque
 
@@ -32,10 +30,11 @@ Diorama 3D interativo em WebGL do Parque do Ingá, em Maringá (PR). A área de 
 ## Estrutura
 
 ```
-index.html                  Página e interface
+index.html                  Página, estilo e interface
 app.js                      Cena 3D, controles e animação
-assets/park_data.json       Relevo (MDT 160 × 160), lago, edificações, árvores e estruturas
-assets/ortofoto_2021.webp   Ortofoto 2021 (13 cm), 1536 × 2048 px
+assets/park_data.json       Limite do parque, lagos e posição dos pontos de interesse
+assets/terrain_mdt.bin      Relevo real (MDT suave, grade 180 × 240)
+assets/ortofoto_2021.webp   Ortofoto 2021 (13 cm), 3072 × 4096 px
 assets/ortofoto_bump.webp   Mapa de relevo visual da ortofoto
 assets/textures/            Texturas das edificações e estruturas
 assets/vendor/              Three.js r170 e OrbitControls
@@ -54,7 +53,7 @@ A página usa módulos JavaScript, por isso precisa ser servida por HTTP; abrir 
 
 ## Créditos e dados abertos
 
-- Ortofoto 2021 (13 cm) e pontos cotados do MDT: Prefeitura de Maringá
+- Ortofoto 2021 (13 cm) e dados do MDT: Prefeitura de Maringá
 - Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA
 - Texturas: [ambientCG](https://ambientcg.com/) (Lennart Demes), licença CC0
 - Three.js: licença MIT, Copyright 2010-2024 Three.js Authors
